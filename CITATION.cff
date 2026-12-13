@@ -8,7 +8,11 @@ authors:
     email: sajadsheikh@uok.edu.in
 version: "1.2"
 date-released: 2026-12-13
+doi: 10.5281/zenodo.25143372
 identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25143372
+    description: "Zenodo archive of release v1.2"
   - type: doi
     value: 10.5281/zenodo.24164532
     description: "Zenodo archive of release v1.1"
