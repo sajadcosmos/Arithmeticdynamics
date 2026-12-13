@@ -94,6 +94,7 @@ theorem jacR_sync (K : ℝ) (f : ZMod n → ℝ) (i : ZMod n) :
   rw [sum_sub_distrib, sum_const, card_univ, ZMod.card_units_eq_totient, nsmul_eq_mul]
   ring
 
+/-- **Remark 4.8.**  Every non-trivial Laplacian eigenvalue of `X_n` is at least `φ(n)/2`. -/
 theorem lapEig_ge_half (k : ZMod n) (hk : k ≠ 0) : (Nat.totient n : ℝ) / 2 ≤ lapEig n k := by
   have h := r_le_half_of_one_lt (one_lt_addOrderOf hk)
   have hφ : (0 : ℝ) ≤ (Nat.totient n : ℝ) := Nat.cast_nonneg _
@@ -370,6 +371,63 @@ theorem quarter_unstable (hAK : AbsilKurdyka n) (h4 : 4 ∣ n) {K : ℝ} (hK : 0
       (hAK (energy n K) (kuramotoField n K) (analyticAt_energy K) (energy_hasDerivAt_line K)
         (contDiff_kuramotoField K) (lipschitz_kuramotoField K) _
         (kuramotoField_twisted_eq K _) hst)
+
+
+/-! ### Remark 4.8: the normalised algebraic connectivity -/
+
+/-- `μ(M)/φ(M) = 1/2` for `M > 1` exactly when `M = 6`. -/
+theorem r_eq_half_iff {M : ℕ} (hM : 1 < M) : r M = 1 / 2 ↔ M = 6 := by
+  constructor
+  · intro h
+    by_contra h6
+    rcases Nat.even_or_odd M with ⟨a, ha⟩ | hodd
+    · rcases Nat.even_or_odd a with ⟨b, hb⟩ | hao
+      · have h4 : 4 ∣ M := ⟨b, by omega⟩
+        rw [r_eq_zero_of_four_dvd h4] at h
+        norm_num at h
+      · have hM2 : M = 2 * a := by omega
+        rw [hM2, r_two_mul_of_odd hao] at h
+        obtain ⟨c, hc⟩ := hao
+        rcases (show a = 1 ∨ a = 3 ∨ 5 ≤ a by omega) with h1 | h3 | h5
+        · rw [h1, r_one] at h
+          norm_num at h
+        · omega
+        · have hb := abs_r_le_quarter ⟨c, hc⟩ h5
+          rw [abs_le] at hb
+          linarith [hb.1]
+    · obtain ⟨c, hc⟩ := hodd
+      rcases (show M = 3 ∨ 5 ≤ M by omega) with h3 | h5
+      · rw [h3, r_three] at h
+        norm_num at h
+      · have hb := abs_r_le_quarter ⟨c, hc⟩ h5
+        rw [abs_le] at hb
+        linarith [hb.2]
+  · rintro rfl
+    exact r_six
+
+/-- **Remark 4.8.**  Every non-trivial Laplacian eigenvalue of `X_n` is at least `φ(n)/2`
+(`lapEig_ge_half`), and the value `φ(n)/2` is attained, i.e. `λ₂ = φ(n)/2`, if and only if
+`6 ∣ n`. -/
+theorem lapEig_eq_half_iff :
+    (∃ k : ZMod n, k ≠ 0 ∧ lapEig n k = (Nat.totient n : ℝ) / 2) ↔ 6 ∣ n := by
+  have hφ : (Nat.totient n : ℝ) ≠ 0 := by
+    exact_mod_cast (Nat.totient_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne n))).ne'
+  constructor
+  · rintro ⟨k, hk, he⟩
+    have hr : r (addOrderOf k) = 1 / 2 := by
+      unfold lapEig at he
+      have : (Nat.totient n : ℝ) * (1 / 2 - r (addOrderOf k)) = 0 := by linarith
+      rcases mul_eq_zero.mp this with h | h
+      · exact absurd h hφ
+      · linarith
+    have h6 := (r_eq_half_iff (one_lt_addOrderOf hk)).mp hr
+    rw [← h6]
+    exact addOrderOf_dvd_self k
+  · intro h6
+    refine ⟨((n / 6 : ℕ) : ZMod n), natCast_div_ne_zero h6 (by norm_num), ?_⟩
+    unfold lapEig
+    rw [addOrderOf_natCast_div h6, r_six]
+    ring
 
 /-! ### Corollary 5.7: the role of six -/
 

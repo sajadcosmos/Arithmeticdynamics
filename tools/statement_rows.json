@@ -153,6 +153,15 @@
   "lean": [
    {
     "name": "continuous_consensus"
+   },
+   {
+    "name": "lapEig_ge_half"
+   },
+   {
+    "name": "lapEig_eq_half_iff"
+   },
+   {
+    "name": "r_eq_half_iff"
    }
   ]
  },

@@ -87,7 +87,7 @@ This file lists, for every numbered result of the paper *Arithmetic dynamics on 
 GCD graphs*, the Lean theorems that prove it, with their exact statements (doc-comment and
 signature, copied verbatim from the source; proofs omitted). Section A gives the definitions that
 model the objects of the paper, so that each formal statement can be compared with the
-mathematics. It was generated from the source of release v1.1 and can be regenerated with
+mathematics. It was generated from the source of release v1.2 and can be regenerated with
 `python3 tools/statements.py`.
 
 Conventions. `ZMod n` is ℤ/n. Vectors on the vertex set are functions `ZMod n → ℝ` (or `ℂ`).
@@ -121,7 +121,7 @@ for res,lst in rows:
     seen_row=set()
     for nm,h in lst:
         for nm2 in expand(nm):
-            if nm2 in seen_row or nm2=='lapEig_ge_half': continue
+            if nm2 in seen_row: continue
             seen_row.add(nm2)
             fn,ln,txt=extract(nm2)
             tag=f' — uses {h}' if h else ''

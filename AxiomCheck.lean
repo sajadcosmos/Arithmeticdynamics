@@ -344,3 +344,5 @@ open ArithmeticDynamics
 #print axioms twistWeight_hex_five
 #print axioms jac_hex_five
 #print axioms hex_expStable_five
+#print axioms r_eq_half_iff
+#print axioms lapEig_eq_half_iff

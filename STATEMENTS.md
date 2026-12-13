@@ -4,7 +4,7 @@ This file lists, for every numbered result of the paper *Arithmetic dynamics on 
 GCD graphs*, the Lean theorems that prove it, with their exact statements (doc-comment and
 signature, copied verbatim from the source; proofs omitted). Section A gives the definitions that
 model the objects of the paper, so that each formal statement can be compared with the
-mathematics. It was generated from the source of release v1.1 and can be regenerated with
+mathematics. It was generated from the source of release v1.2 and can be regenerated with
 `python3 tools/statements.py`.
 
 Conventions. `ZMod n` is ℤ/n. Vectors on the vertex set are functions `ZMod n → ℝ` (or `ℂ`).
@@ -509,6 +509,13 @@ theorem lapEig_le (k : ZMod n) (hk : k ≠ 0) :
     lapEig n k ≤ (Nat.totient n : ℝ) * ((n.minFac : ℝ) / ((n.minFac : ℝ) - 1))
 ```
 
+`lapEig_ge_half` (`Nonlinear.lean`, line 98)
+
+```lean
+/-- **Remark 4.8.**  Every non-trivial Laplacian eigenvalue of `X_n` is at least `φ(n)/2`. -/
+theorem lapEig_ge_half (k : ZMod n) (hk : k ≠ 0) : (Nat.totient n : ℝ) / 2 ≤ lapEig n k
+```
+
 `lapEig_ge_prime_pow` (`Spectrum.lean`, line 165)
 
 ```lean
@@ -774,6 +781,30 @@ theorem continuous_consensus {a : ℝ} (ha : ∀ k : ZMod n, k ≠ 0 → a ≤ l
     sqNorm (err (x t)) ≤ Real.exp (-2 * a * t) * sqNorm (err (x 0))
 ```
 
+`lapEig_ge_half` (`Nonlinear.lean`, line 98)
+
+```lean
+/-- **Remark 4.8.**  Every non-trivial Laplacian eigenvalue of `X_n` is at least `φ(n)/2`. -/
+theorem lapEig_ge_half (k : ZMod n) (hk : k ≠ 0) : (Nat.totient n : ℝ) / 2 ≤ lapEig n k
+```
+
+`lapEig_eq_half_iff` (`Nonlinear.lean`, line 411)
+
+```lean
+/-- **Remark 4.8.**  Every non-trivial Laplacian eigenvalue of `X_n` is at least `φ(n)/2`
+(`lapEig_ge_half`), and the value `φ(n)/2` is attained, i.e. `λ₂ = φ(n)/2`, if and only if
+`6 ∣ n`. -/
+theorem lapEig_eq_half_iff :
+    (∃ k : ZMod n, k ≠ 0 ∧ lapEig n k = (Nat.totient n : ℝ) / 2) ↔ 6 ∣ n
+```
+
+`r_eq_half_iff` (`Nonlinear.lean`, line 379)
+
+```lean
+/-- `μ(M)/φ(M) = 1/2` for `M > 1` exactly when `M = 6`. -/
+theorem r_eq_half_iff {M : ℕ} (hM : 1 < M) : r M = 1 / 2 ↔ M = 6
+```
+
 ### Proposition 4.9
 
 `mean_value` (`MeanValue.lean`, line 576)
@@ -892,7 +923,7 @@ theorem twisted_classification {K : ℝ} (hK : 0 < K) {m : ZMod n} (hm : m ≠ 0
         ∃ ev : ℝ, K / 8 ≤ ev ∧ ∀ i, jac n K m (chi n m) i = (ev : ℂ) * chi n m i)
 ```
 
-`twisted_unstable_nonlinear` (`Nonlinear.lean`, line 261) — uses H2
+`twisted_unstable_nonlinear` (`Nonlinear.lean`, line 262) — uses H2
 
 ```lean
 /-- **Theorem 5.4 (c), nonlinear form.**  If `m ≠ 0` has order `∉ {4, 6}`, the `m`-twisted state
@@ -916,7 +947,7 @@ theorem jac_hex (h6 : 6 ∣ n) (K : ℝ) (f : ZMod n → ℂ) (i : ZMod n) :
       = -((K / (2 * (Nat.totient n : ℝ)) : ℝ) : ℂ) * lap n f i
 ```
 
-`jac_hex_five` (`Nonlinear.lean`, line 175)
+`jac_hex_five` (`Nonlinear.lean`, line 176)
 
 ```lean
 /-- **Theorem 5.5 for `m = 5n/6`.**  The Jacobian at `m = 5n/6` equals the Jacobian at `m = n/6`,
@@ -926,7 +957,7 @@ theorem jac_hex_five (h6 : 6 ∣ n) (K : ℝ) (f : ZMod n → ℂ) (i : ZMod n) 
       = -((K / (2 * (Nat.totient n : ℝ)) : ℝ) : ℂ) * lap n f i
 ```
 
-`hex_spectrum` (`Nonlinear.lean`, line 209)
+`hex_spectrum` (`Nonlinear.lean`, line 210)
 
 ```lean
 /-- **Theorem 5.5, spectrum.**  The eigenvalues `-(K/2)(1 - r(ord k))`, `k ≠ 0`, of the hexagonal
@@ -936,7 +967,7 @@ theorem hex_spectrum (h6 : 6 ∣ n) {K : ℝ} (hK : 0 < K) (k : ZMod n) (hk : k 
       (-(K / 2) * (1 - r (addOrderOf k)) = -(K / 4) ↔ addOrderOf k = 6)
 ```
 
-`hex_expStable` (`Nonlinear.lean`, line 137) — uses H1
+`hex_expStable` (`Nonlinear.lean`, line 138) — uses H1
 
 ```lean
 /-- **Theorem 5.5.**  For `6 ∣ n` the hexagonal state is exponentially stable modulo rotation
@@ -946,7 +977,7 @@ theorem hex_expStable (hL : LyapunovIndirectStability n) (h6 : 6 ∣ n) {K : ℝ
     ExpStableOnLevel (kuramotoField n K) (twisted n (n / 6)) r'
 ```
 
-`hex_expStable_five` (`Nonlinear.lean`, line 184) — uses H1
+`hex_expStable_five` (`Nonlinear.lean`, line 185) — uses H1
 
 ```lean
 /-- **Theorem 5.5 for `m = 5n/6`.**  For `6 ∣ n` the hexagonal state `θ_j = -jπ/3` (that is,
@@ -956,7 +987,7 @@ theorem hex_expStable_five (hL : LyapunovIndirectStability n) (h6 : 6 ∣ n) {K 
     ExpStableOnLevel (kuramotoField n K) (twisted n (5 * (n / 6))) r'
 ```
 
-`sync_expStable` (`Nonlinear.lean`, line 148) — uses H1
+`sync_expStable` (`Nonlinear.lean`, line 149) — uses H1
 
 ```lean
 /-- **Theorem 5.5 (synchronous state).**  The synchronous state is exponentially stable modulo
@@ -994,7 +1025,7 @@ theorem energy_three_quarter_kick (h4 : 4 ∣ n) (K t : ℝ) :
       = -(2 * K / (Nat.totient n : ℝ) * sin t * (1 - cos t))
 ```
 
-`quarter_not_isLocalMin` (`Nonlinear.lean`, line 345)
+`quarter_not_isLocalMin` (`Nonlinear.lean`, line 346)
 
 ```lean
 /-- **Theorem 5.6 (iii).**  The quarter twist `m = n/4` is not a local minimum of the energy. -/
@@ -1002,7 +1033,7 @@ theorem quarter_not_isLocalMin (h4 : 4 ∣ n) {K : ℝ} (hK : 0 < K) :
     ¬ IsLocalMin (energy n K) (twisted n (n / 4))
 ```
 
-`three_quarter_not_isLocalMin` (`Nonlinear.lean`, line 352)
+`three_quarter_not_isLocalMin` (`Nonlinear.lean`, line 353)
 
 ```lean
 /-- **Theorem 5.6 (iii).**  The quarter twist `m = 3n/4` is not a local minimum of the energy. -/
@@ -1010,7 +1041,7 @@ theorem three_quarter_not_isLocalMin (h4 : 4 ∣ n) {K : ℝ} (hK : 0 < K) :
     ¬ IsLocalMin (energy n K) (twisted n (3 * (n / 4)))
 ```
 
-`quarter_unstable` (`Nonlinear.lean`, line 359) — uses H3
+`quarter_unstable` (`Nonlinear.lean`, line 360) — uses H3
 
 ```lean
 /-- **Theorem 5.6 (iii).**  Under Absil–Kurdyka, the quarter twists are unstable. -/
@@ -1021,7 +1052,7 @@ theorem quarter_unstable (hAK : AbsilKurdyka n) (h4 : 4 ∣ n) {K : ℝ} (hK : 0
 
 ### Corollary 5.7
 
-`linearly_stable_iff` (`Nonlinear.lean`, line 378)
+`linearly_stable_iff` (`Nonlinear.lean`, line 436)
 
 ```lean
 /-- **Corollary 5.7.**  For `m ≠ 0`, the `m`-twisted state is linearly stable (every non-trivial
@@ -1031,7 +1062,7 @@ theorem linearly_stable_iff {K : ℝ} (hK : 0 < K) {m : ZMod n} (hm : m ≠ 0) :
       ↔ addOrderOf m = 6
 ```
 
-`exists_order_six_iff` (`Nonlinear.lean`, line 400)
+`exists_order_six_iff` (`Nonlinear.lean`, line 458)
 
 ```lean
 /-- **Corollary 5.7.**  `X_n` has a non-zero twist of order `6` iff `6 ∣ n`. -/

@@ -13,7 +13,7 @@ which are used as explicit assumptions (see below), **every result of the paper 
 
 | | |
 |---|---|
-| Theorems | 344 |
+| Theorems | 346 |
 | Lines | ≈ 6 000 in 20 files (plus a single-file version) |
 | `sorry` | none |
 | Axioms | only `propext`, `Classical.choice`, `Quot.sound` |
@@ -77,7 +77,7 @@ git clone https://github.com/sajadcosmos/Arithmeticdynamics.git
 cd Arithmeticdynamics
 lake exe cache get        # download prebuilt Mathlib
 lake build                # build all 20 files
-lake env lean AxiomCheck.lean   # print the axioms of all 344 theorems
+lake env lean AxiomCheck.lean   # print the axioms of all 346 theorems
 ```
 
 **Single file.** [`ArithmeticDynamicsAll.lean`](ArithmeticDynamicsAll.lean) contains the whole
@@ -132,11 +132,19 @@ theorem linearly_stable_iff (hK : 0 < K) (hm : m ≠ 0) :
 ## Citing
 
 Please cite the paper and this repository; see [`CITATION.cff`](CITATION.cff). The version accompanying
-the revised paper is [release v1.1](https://github.com/sajadcosmos/Arithmeticdynamics/releases/tag/v1.1),
-archived on Zenodo as [doi:10.5281/zenodo.24164532](https://doi.org/10.5281/zenodo.24164532).
+the paper is [release v1.2](https://github.com/sajadcosmos/Arithmeticdynamics/releases/tag/v1.2).
+Release [v1.1](https://github.com/sajadcosmos/Arithmeticdynamics/releases/tag/v1.1) is archived on Zenodo as
+[doi:10.5281/zenodo.24164532](https://doi.org/10.5281/zenodo.24164532).
 Release [v1.0](https://github.com/sajadcosmos/Arithmeticdynamics/releases/tag/v1.0), which accompanied
 the first version, is archived on Zenodo as
 [doi:10.5281/zenodo.24127127](https://doi.org/10.5281/zenodo.24127127).
+
+### Changes in v1.2
+
+* Remark 4.8: every non-trivial Laplacian eigenvalue of `X_n` is at least `φ(n)/2`, and the value
+  `φ(n)/2` occurs iff `6 ∣ n` (`lapEig_eq_half_iff`); `μ(M)/φ(M) = 1/2` for `M > 1` iff `M = 6`
+  (`r_eq_half_iff`).
+* Statement map regenerated; 346 theorems.
 
 ### Changes in v1.1
 
